@@ -1,0 +1,330 @@
+\documentclass[11pt, a4paper]{article}
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage{fontspec}
+\usepackage[spanish, english, bidi=basic, provide=*]{babel}
+\babelprovide[import, onchar=ids fonts]{spanish}
+\babelprovide[import, onchar=ids fonts]{english}
+\babelfont{rm}{Noto Sans}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{enumitem}
+\usepackage[table]{xcolor}
+\usepackage{hyperref}
+
+\setlist[itemize]{label=-}
+
+\definecolor{iberoRed}{RGB}{218, 41, 28}
+\definecolor{darkText}{RGB}{30, 41, 59}
+\definecolor{codeBg}{RGB}{248, 250, 252}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=iberoRed,
+    urlcolor=iberoRed,
+    pdftitle={Sistema Recomendador de Recetas Mexicanas con Gestión de Caducidad}
+}
+
+\begin{document}
+
+% --- PORTADA / ENCABEZADO INSTITUCIONAL ---
+\begin{titlepage}
+    \centering
+    \vspace*{1cm}
+    
+    {\Large \textbf{\textcolor{iberoRed}{Universidad Iberoamericana Ciudad de México}}}\\[0.3cm]
+    {\large Estudios de licenciatura}\\
+    {\large \textbf{Ingeniería en Inteligencia Artificial}}\\[1.5cm]
+    
+    \framebox{\parbox{0.55\textwidth}{\centering \vspace{1.2cm} \textit{[Espacio reservado para el logotipo institucional de la Universidad Iberoamericana]} \vspace{1.2cm}}}\\[1.5cm]
+    
+    {\large Documentación del proyecto final:}\\[0.4cm]
+    {\LARGE \textbf{\textcolor{darkText}{Sistema Recomendador de Recetas Mexicanas con Gestión de Caducidad}}}\\[2cm]
+    
+    \begin{flushleft}
+        \textbf{Estudiantes:}\\
+        \begin{itemize}
+            \item Ruelas Cuevas Bernardo
+            \item Nuñez Zamudio Angel
+            \item Toriz Alva Nayib Alexis
+        \end{itemize}
+        \vspace{0.8cm}
+        \textbf{Enlace al Trabajo Final Desplegado:}\\
+        \url{https://recetario-ibero.netlify.app/}
+    \end{flushleft}
+    
+    \vfill
+\end{titlepage}
+
+% --- CONTENIDO PRINCIPAL ---
+\noindent{\Large \textbf{Proyecto Final: Sistema Recomendador de Recetas Mexicanas con Gestión de Caducidad}}
+\vspace{0.4cm}
+
+\section{Análisis y justificación del problema}
+
+El desperdicio de alimentos en los hogares representa un problema tanto económico como ambiental de gran relevancia. En la vida cotidiana, es frecuente adquirir ingredientes perecederos (como carnes, lácteos, verduras o hierbas frescas) que terminan echándose a perder en el refrigerador o la alacena debido a la falta de planeación culinaria o al desconocimiento de qué platillos pueden prepararse con los insumos disponibles antes de su fecha de caducidad.
+
+El presente proyecto resuelve esta problemática mediante un sistema inteligente de recomendación de recetas de cocina mexicana que integra estructuras discretas, teoría de grafos, algoritmos de optimización y aprendizaje automático (\textit{Machine Learning}). A diferencia de los recetarios tradicionales que únicamente filtran por palabras clave, nuestra solución modela la relación entre ingredientes y platillos mediante un grafo bipartito, evalúa la factibilidad estricta de preparación mediante lógica proposicional, prioriza el consumo de alimentos próximos a caducar utilizando datos oficiales del USDA (FoodKeeper), agrupa y encadena menús semanales mediante los algoritmos de Kruskal y Dijkstra, y emplea un Árbol de Decisión interpretable para clasificar y enriquecer los metadatos faltantes de las recetas, culminando en una aplicación web estática desplegada en producción.
+
+\subsection*{Alcances, metodología y uso de IA}
+
+\begin{itemize}
+    \item \textbf{Organización y tiempo de desarrollo:} Trabajo colaborativo ágil durante un mes y medio (6 semanas), distribuido en 3 sesiones por semana de 2 a 3 horas por día (18 sesiones y aproximadamente 36 a 54 horas efectivas; ver bitácora detallada en la Sección 8).
+    \item \textbf{Gemini (Búsqueda y curaduría de datos):} Empleado para localizar y validar fuentes de datos abiertas confiables (\texttt{RecetasDeLaAbuela} de SomosNLP y \texttt{FoodKeeper} del USDA), así como apoyar en la equivalencia semántica y cultural entre ingredientes mexicanos y categorías del USDA.
+    \item \textbf{Claude (Desarrollo y refactorización de código):} Utilizado como copiloto en Python y JavaScript para estructurar el pipeline bajo el paradigma de funciones puras, optimizar expresiones regulares (regex), implementar algoritmos de grafos desde cero (Kruskal con Union-Find y Dijkstra con cola de prioridad), depurar pruebas unitarias con \texttt{assert} y portar la lógica matemática al navegador.
+    \item \textbf{Despensa básica ($D$):} 11 grupos de ingredientes no perecederos o universales (sal, aceite o manteca, pimienta, agua, azúcar, especias secas, consomé/caldo, etc.) que en lógica proposicional se asumen siempre verdaderos ($p_d = V$) para evitar nodos concentradores (\textit{hubs}) en el grafo.
+    \item \textbf{Catálogo controlado ($I$) y recetario ($R$):} El sistema opera sobre $|I| = 51$ ingredientes canónicos y $|R| = 528$ recetas mexicanas 100\% reconocidas y validadas.
+\end{itemize}
+
+\section{Entorno de ejecución y librerías}
+
+El núcleo analítico fue desarrollado en Python dentro de un entorno de Jupyter Notebook (\texttt{proyectoLogica.ipynb}), alimentado por el archivo comprimido \texttt{csv\_proyecto.zip} (\texttt{recetasdelaabuela.csv} y \texttt{foodkeeper\_vida\_util\_dias.csv}) y exportando sus resultados limpios a \texttt{datos\_limpios/}, \texttt{modelo/} y \texttt{exports/} (consumida directamente por la aplicación web estática desarrollada en HTML5, CSS3, Bootstrap 5.3.8, jQuery 3.7.1 y JavaScript ES6).
+
+\subsection*{Librerías principales utilizadas (Backend Analítico - Python)}
+\begin{itemize}
+    \item \textbf{Manipulación y análisis:} \texttt{pandas}, \texttt{numpy}, \texttt{ast}, \texttt{json}, \texttt{re}, \texttt{unicodedata}, \texttt{zipfile}, \texttt{pathlib}, \texttt{collections}
+    \item \textbf{Grafos y algoritmos:} \texttt{networkx}, \texttt{heapq}, \texttt{itertools}
+    \item \textbf{Visualización:} \texttt{matplotlib} (\texttt{pyplot}, \texttt{patches})
+    \item \textbf{Machine Learning:} \texttt{scikit-learn} (\texttt{DecisionTreeClassifier}, \texttt{train\_test\_split}, \texttt{StratifiedKFold}, \texttt{GridSearchCV}, \texttt{DummyClassifier}, \texttt{classification\_report}, \texttt{ConfusionMatrixDisplay}, \texttt{accuracy\_score}, \texttt{f1\_score}), \texttt{pickle}
+    \item \textbf{Fechas y utilidades:} \texttt{datetime} (\texttt{date}, \texttt{timedelta})
+\end{itemize}
+
+\subsection*{Stack de despliegue (Frontend Web Estático - Netlify)}
+\begin{itemize}
+    \item \textbf{Estructura y estilos:} HTML5, CSS3, Bootstrap 5.3.8, Font Awesome 7.0.1
+    \item \textbf{Lógica y almacenamiento:} JavaScript (ES6+), jQuery 3.7.1, Web Storage API (\texttt{localStorage})
+\end{itemize}
+
+\section{Definición de entradas, selección de variables y salidas}
+
+\subsection{Perfilado y selección de variables (\texttt{recetasdelaabuela.csv})}
+
+Tras filtrar el dataset original (20,085 registros internacionales) por \texttt{Pais == "Mexico"}, se obtuvieron 1,922 recetas mexicanas, depuradas posteriormente a 1,893 recetas limpias (16,515 renglones de ingredientes) tras eliminar registros sin ingredientes y duplicados exactos o semánticos:
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{l l X}
+\toprule
+\textbf{Variable} & \textbf{Decisión} & \textbf{Justificación Técnica} \\
+\midrule
+\texttt{Id}, \texttt{Nombre}, \texttt{URL} & Incluir & Identificador único, título normalizado en minúsculas y enlace de referencia verificable (\texttt{http}/\texttt{https}). \\
+\texttt{Ingredientes}, \texttt{Pasos} & Incluir & Listas serializadas (\texttt{ast.literal\_eval}) para extraer el conjunto canónico $N(r)$ y contabilizar \texttt{n\_pasos}. \\
+\texttt{Duracion}, \texttt{Comensales} & Incluir & Transformadas de texto libre (``1h 30m'', ``4 comensales'') mediante regex a valores numéricos (\texttt{duracion\_min}, \texttt{comensales}). \\
+\texttt{Valoracion} y \texttt{Votos} & Incluir & Separada mediante regex en \texttt{valoracion} (0--5) y \texttt{votos} (entero, limpiando separadores de miles). \\
+\texttt{Tiempo}, \texttt{Dificultad} & Incluir & \texttt{Tiempo} define las clases objetivo del árbol de decisión; se limpia prefijo en \texttt{Dificultad} y se mapea a escala 0--4. \\
+\texttt{Pais} & Excluir & Redundante tras aplicar el filtro exclusivo para México. \\
+\texttt{Porciones} & Excluir & Error de web scraping: repite la lista de \texttt{Ingredientes} en 1,894 de 1,922 filas. \\
+\texttt{Calorias}, \texttt{Unnamed: 16}, \texttt{17} & Excluir & Columnas 100\% vacías (nulas en todos los registros). \\
+\texttt{Categoria}, \texttt{Contexto} & Excluir & Etiquetas genéricas (``Recetas mexicanas'') o texto narrativo irrelevante para el recomendador. \\
+\texttt{Categoria 2} & Excluir & 48\% de nulos y contradicciones lógicas (45 recetas etiquetadas como ``Sin grasa'' y ``Alto en grasas'' a la vez). \\
+\texttt{Unnamed: 18} & Excluir & Duplica la columna \texttt{Nombre} en 1,821 registros y contiene ruido en el resto. \\
+\bottomrule
+\end{tabularx}
+\caption{Decisiones de selección y depuración de variables del dataset original.}
+\end{table}
+
+\subsection{Procesos del pipeline de datos}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{3.4cm} X X}
+\toprule
+\textbf{Proceso} & \textbf{Entradas} & \textbf{Salidas} \\
+\midrule
+Limpieza de recetas & \texttt{recetasdelaabuela.csv} (1,922 filas México) & \texttt{recetas\_mexico\_limpio.csv} (1,893 recetas válidas, 11 aserciones PASS) \\
+Limpieza de vida útil & \texttt{foodkeeper\_vida\_util\_dias.csv} (661 productos) & \texttt{foodkeeper\_limpio.csv} (586 con valor numérico + \texttt{vida\_util\_default\_dias}) \\
+Extracción NLP de $N(r)$ & 16,515 renglones de texto libre y 120 \texttt{PATRONES} regex & Conjuntos canónicos $N(r)$ clasificados (\texttt{candidato}, \texttt{basico}, \texttt{fuera}, \texttt{ignorar}) \\
+Construcción de catálogo y puente & 966 recetas 100\% reconocidas + tabla \texttt{PUENTE} & \texttt{catalogo\_ingredientes.csv} ($|I| = 51$) y \texttt{recetas\_finales.csv} ($|R| = 528$) \\
+Modelado en grafo bipartito y matriz & Catálogo $I$ y recetas finales $R$ & Grafo $G=(I \cup R, E)$ con 579 nodos, 2,569 aristas y matriz $B$ ($528 \times 51$) \\
+Similitud, clustering y rutas & Matriz $B$ y distancias de Jaccard $\Delta$ & Grafo $H$ (67,470 aristas), árbol Kruskal (527 aristas, 39 clusters) y grafo $k$-vecinos (1,886 aristas) \\
+Clasificación con Machine Learning & 67 variables por receta en 1,261 recetas etiquetadas & Modelo \texttt{DecisionTreeClassifier} (\texttt{max\_depth=10}, 174 hojas) en \texttt{modelo/arbol\_decision.pkl} \\
+Exportación y paridad web & Resultados limpios, grafos, distancias y árbol entrenado & 6 archivos JSON en \texttt{exports/} (\texttt{catalogo}, \texttt{recetas}, \texttt{grafo\_vecinos}, \texttt{modelo\_arbol}, \texttt{parametros}, \texttt{inventario\_demo}) \\
+\bottomrule
+\end{tabularx}
+\caption{Resumen de entradas y salidas por etapa del pipeline analítico.}
+\end{table}
+
+\section{Diagrama de flujo de datos (Entradas -- Proceso -- Salidas)}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{X X X}
+\toprule
+\textbf{Entradas} & \textbf{Proceso} & \textbf{Salidas} \\
+\midrule
+\texttt{csv\_proyecto.zip} (datos crudos) & Filtrado por México, eliminación de 29 vacías/duplicados, \texttt{ast.literal\_eval}, auditoría IQR & Archivos depurados en \texttt{datos\_limpios/} \\
+Tiempos de almacenamiento USDA & Regla de prioridad: Refrigerador compra $\rightarrow$ Refrigerador $\rightarrow$ Alacena compra $\rightarrow$ Alacena & \texttt{vida\_util\_default\_dias} conservador (mínimo de días) \\
+Texto de ingredientes por receta & Normalización NFKD + 120 regex ordenadas por especificidad + resolución de disyunciones (\texttt{o}) & Conjunto $N(r)$ sin falsos positivos (91.5\% cobertura léxica) \\
+Frecuencias documentales en 966 recetas & Corte top-50 con empates ($\geq 26$ apariciones) y filtro $N(r) \subseteq I \land |N(r)| \geq 1$ & Catálogo $|I| = 51$ y recetario $|R| = 528$ (promedio 4.87 ing./receta) \\
+Matriz de incidencia $B$ ($528 \times 51$) & Producto matricial $B \cdot B^\top$, distancia de Jaccard $\Delta$, Kruskal (Union-Find) y grafo $k=5$ vecinos & 39 grupos culinarios ($\tau = 0.4$) y grafo de menús para Dijkstra \\
+Inventario del usuario + fechas de compra & Urgencia $w(u) = \frac{1}{1+d(u)}$, puntaje $S(r) = \alpha \sum w(u) + \beta \cdot \text{cobertura}(r)$ y recorrido del árbol & Recomendaciones priorizadas, explicación lógica y menús en \texttt{recetario-ibero.netlify.app} \\
+\bottomrule
+\end{tabularx}
+\caption{Flujo de transformación de datos (Entradas -- Proceso -- Salidas).}
+\end{table}
+
+\section{Estructuras, propiedades matemáticas y componentes}
+
+\subsection{Propiedades estructurales del grafo bipartito $G = (I \cup R, E)$}
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{4cm} p{3.6cm} X}
+\toprule
+\textbf{Propiedad} & \textbf{Valor / Resultado} & \textbf{Descripción técnica} \\
+\midrule
+Bipartición & Verificada (\texttt{True}) & Validada mediante BFS (\texttt{nx.is\_bipartite(G)}); ausencia de ciclos impares y particiones disjuntas ($I \cap R = \emptyset$). \\
+Conjunto de ingredientes ($I$) & 51 nodos (\texttt{bipartite=0}) & Encabezado en el recetario final por cebolla (239 recetas), ajo (183), huevo (140), jitomate (124) y queso (118). \\
+Conjunto de recetas ($R$) & 528 nodos (\texttt{bipartite=1}) & Promedio de 4.87 ingredientes por receta (mínimo 1, máximo 13); grado promedio por ingrediente de 50.37. \\
+Orden y tamaño & $|V| = 579$, $|E| = 2,569$ & Total de vértices y relaciones ingrediente-receta activas, representadas también en la matriz $B$ ($528 \times 51$). \\
+Densidad bipartita & $0.0954$ ($9.54\%$) & Proporción $\frac{|E|}{|I| \cdot |R|} = \frac{2,569}{26,928}$ de aristas activas. \\
+Componentes conexas & 1 componente & Abarca los 579 nodos; toda receta es alcanzable vía ingredientes compartidos. \\
+\bottomrule
+\end{tabularx}
+\caption{Métricas y propiedades estructurales del grafo bipartito $G$.}
+\end{table}
+
+\subsection{Métrica de similitud, proyección $H$, Kruskal y Dijkstra}
+
+\begin{itemize}
+    \item \textbf{Distancia de Jaccard ($\Delta$):} Para dos recetas $r, s \in R$, se define:
+    \[
+        \delta(r, s) = 1 - \frac{|N(r) \cap N(s)|}{|N(r) \cup N(s)|} \in [0, 1]
+    \]
+    calculada vectorialmente para las 139,128 parejas distintas mediante $\text{intersección} = B \cdot B^\top$. Se verificó computacionalmente la desigualdad triangular en las 147,197,952 ternas de recetas (error máximo de punto flotante $1 \times 10^{-16}$).
+    \item \textbf{Grafo proyectado $H$ y Árbol de Expansión Mínima (Kruskal):} Al conectar recetas con al menos un ingrediente en común ($\delta(r, s) < 1$), se obtiene un grafo conexo $H$ de 528 nodos y 67,470 aristas (densidad $0.4849$). El algoritmo de Kruskal con estructura Union-Find y compresión de caminos extrae el árbol de expansión mínima de 527 aristas con peso total $180.81$ (idéntico a \texttt{nx.minimum\_spanning\_tree}). Al podar aristas con $\delta > \tau = 0.4$, emergen 39 grupos culinarios coherentes (encabezados por un clúster de 145 platillos salados y otro de 126 postres/bebidas).
+    \item \textbf{Grafo de vecindad y planeación de menús (Dijkstra):} Para evitar saltos directos triviales en $H$, se construye un grafo disperso conectando cada receta con sus $k = 5$ vecinos más cercanos más las aristas del árbol de Kruskal (1,886 aristas). Sobre esta estructura, el algoritmo de Dijkstra encuentra la cadena óptima de transición culinaria que maximiza el aprovechamiento de ingredientes día con día (por ejemplo, de \textit{enchiladas mexicanas de pollo} a \textit{atole de fresa} en 7 días con costo acumulado $2.794$).
+\end{itemize}
+
+\subsection{Modelo de aprendizaje automático (\texttt{DecisionTreeClassifier})}
+
+\begin{itemize}
+    \item \textbf{Formulación de variables y clases:} Cada receta se representa mediante un vector de 67 características compuesto por 51 indicadores binarios de catálogo (\texttt{ing\_}), 11 indicadores de despensa básica (\texttt{bas\_}) y 5 variables estructurales (\texttt{duracion\_min}, \texttt{n\_pasos}, \texttt{comensales}, \texttt{n\_ingredientes}, \texttt{dificultad}). La variable objetivo mapea las categorías originales en 4 clases gastronómicas mexicanas: \textit{plato fuerte}, \textit{postre}, \textit{acompañamiento} y \textit{desayuno} (reasignando ``Entrante'' —tacos, quesadillas, enchiladas— a \textit{plato fuerte}, y delegando al modelo las 584 recetas sin etiqueta y las 48 de ``Merienda'').
+    \item \textbf{Entrenamiento, validación cruzada e interpretabilidad:} Utilizando \texttt{class\_weight="balanced"} para compensar el desbalance de clases y búsqueda en malla (\texttt{GridSearchCV} con \texttt{StratifiedKFold} de 5 particiones, 160 entrenamientos), se seleccionó \texttt{max\_depth=10} y \texttt{min\_samples\_leaf=1}. En el conjunto de prueba (20\%, 253 recetas), el modelo alcanzó una exactitud de $0.684$ y un F1-macro de $0.566$ (triplicando el $0.191$ del \texttt{DummyClassifier} base), destacando \texttt{ing\_cebolla} ($0.1536$), \texttt{duracion\_min} ($0.0972$) y \texttt{n\_ingredientes} ($0.0817$) como las variables de mayor ganancia de información. El modelo final reentrenado con las 1,261 recetas etiquetadas cuenta con 347 nodos y 174 hojas (reglas lógicas explícitas).
+\end{itemize}
+
+\section{Lógica y algoritmos principales (Pseudocódigo)}
+
+\subsection*{Extracción léxica y filtrado lógico de recetas}
+\begin{verbatim}
+Función extraerIngredientesCanónicos(lista_renglones, PATRONES, D, I)
+  N_r = conjunto vacío
+  reconocimiento_total = Verdadero
+  Para cada renglon en lista_renglones
+    Si renglon es encabezado o marcado como "(opcional)"
+      Continuar
+    Dividir renglon en cláusulas si hay conjunciones seguidas de cantidades
+    Si cláusula contiene disyunción (" o ")
+      Evaluar alternativas (p_A OR p_B)
+      Si alguna alternativa pertenece a D (despensa básica)
+        Continuar  // Se satisface automáticamente (p OR V = V)
+      Si no
+        Tomar la primera alternativa reconocida
+    Aplicar PATRONES ordenados de mayor a menor especificidad (sustituyendo coincidencias)
+    Si coincide con categoría "candidato"
+      Agregar ingrediente canónico a N_r
+    Si coincide con "basico", "fuera" o "ignorar"
+      No agregar a N_r
+    Si queda texto residual sin coincidencia
+      reconocimiento_total = Falso
+  Regresar (N_r, reconocimiento_total)
+
+Función filtrarRecetasValidas(recetas, I)
+  R_final = lista vacía
+  Para cada receta r en recetas
+    (N_r, ok) = extraerIngredientesCanónicos(r.ingredientes, PATRONES, D, I)
+    Si ok == Verdadero Y N_r es subconjunto de I Y |N_r| >= 1
+      Agregar r a R_final
+  Regresar R_final
+\end{verbatim}
+
+\subsection*{Motor de recomendación por factibilidad, urgencia y puntaje de prioridad}
+\begin{verbatim}
+Función calcularUrgencia(fecha_compra, vida_util, ajuste_dias, hoy)
+  fecha_caducidad = fecha_compra + (vida_util + ajuste_dias) días
+  d = (fecha_caducidad - hoy) en días
+  Si d < 0
+    Regresar (estado = "caducado", w = 0.0)  // Excluido del inventario útil U
+  Si d <= 2 entonces estado = "urgente"
+  Si no, si d <= 7 entonces estado = "pronto"
+  Si no entonces estado = "en buen estado"
+  w = 1.0 / (1.0 + d)
+  Regresar (estado, w, d)
+
+Función recomendarPorCaducidad(U, w, G, alfa = 1.0, beta = 0.5, max_faltantes = 1)
+  candidatas = lista vacía
+  Para cada receta r en R (nodos bipartite=1 de G)
+    N_r = vecinos de r en G
+    faltantes = N_r - U
+    Si |faltantes| <= max_faltantes
+      cobertura = |N_r INTERSECCIÓN U| / |N_r|
+      suma_urgencia = suma(w[u] para u en orden_alfabético(N_r INTERSECCIÓN U))
+      puntaje = alfa * suma_urgencia + beta * cobertura
+      Agregar (r, puntaje, cobertura, faltantes) a candidatas
+  Ordenar candidatas por (puntaje descendente, nombre ascendente)
+  Regresar candidatas
+\end{verbatim}
+
+\subsection*{Planeación de menú multi-día mediante Dijkstra}
+\begin{verbatim}
+Función dijkstraMenu(grafo_vecinos, receta_inicio, receta_fin)
+  distancias = {r: infinito para todo r en grafo_vecinos}; distancias[receta_inicio] = 0
+  predecesores = {}
+  cola_prioridad = [(0, 0, receta_inicio)]  // (costo_acumulado, contador_desempate, nodo)
+  visitados = conjunto vacío
+  Mientras cola_prioridad no esté vacía
+    (costo, _, actual) = extraer_mínimo(cola_prioridad)
+    Si actual en visitados: Continuar
+    Agregar actual a visitados
+    Si actual == receta_fin: Romper
+    Para cada (vecina, distancia_jaccard) en grafo_vecinos[actual]
+      nuevo_costo = costo + distancia_jaccard
+      Si nuevo_costo < distancias[vecina]
+        distancias[vecina] = nuevo_costo
+        predecesores[vecina] = actual
+        Insertar (nuevo_costo, siguiente_contador, vecina) en cola_prioridad
+  Reconstruir camino desde receta_fin hasta receta_inicio usando predecesores
+  Regresar (camino_invertido, distancias[receta_fin])
+\end{verbatim}
+
+\section{Validación y pruebas}
+
+\begin{itemize}
+    \item \textbf{Análisis de Outliers (IQR):} Se detectaron duraciones de hasta 1,440 minutos (24 h) y rendimientos de hasta 80 comensales; se conservaron por corresponder a platillos tradicionales reales (cochinita pibil, birria, tamales, discadas) y porque los árboles de decisión particionan mediante umbrales sin verse distorsionados.
+    \item \textbf{Suite de Pruebas Unitarias (PASS):} Se aprobaron 11 reglas de integridad antes de exportar \texttt{recetas\_mexico\_limpio.csv} (unicidad de IDs y nombres, ausencia de caracteres corruptos como \texttt{1|4}, rangos válidos en duración, comensales, valoración y votos) y verificación de lectura de ida y vuelta en disco.
+    \item \textbf{Validación FoodKeeper y Tabla Puente:} Se verificó $\text{mínimo} \leq \text{máximo}$ en los 661 registros del USDA y se documentaron 12 aproximaciones regionales (\texttt{aproximacion = True} para nopal, tomate verde, tortilla de maíz, leche, etc.).
+    \item \textbf{Equivalencia Algorítmica y Paridad Python--JavaScript:} Se validó la coincidencia exacta entre operaciones con conjuntos y multiplicación matricial en 200 inventarios aleatorios (\texttt{seed=42}, tolerancia $4 \times 10^{-16}$); la igualdad de pesos y rutas entre nuestras implementaciones propias de Kruskal/Dijkstra y NetworkX; y la paridad total entre el notebook y la aplicación web mediante 260 refris simulados, 151 rutas de Dijkstra, 528 recetas reales + 500 sintéticas en el árbol de decisión (emulando redondeo de Python y precisión \texttt{float32} mediante \texttt{Math.fround}) y 64 pruebas automáticas en navegador Chrome.
+\end{itemize}
+
+\section{Cronograma y bitácora de trabajo del proyecto}
+
+El desarrollo integral del sistema —desde la concepción teórica y exploración de fuentes de datos hasta el despliegue en producción de la aplicación web y su documentación técnica— se ejecutó de manera colaborativa a lo largo de un mes y medio (6 semanas). El equipo mantuvo un ritmo constante de 3 sesiones de trabajo por semana, con una dedicación de 2 a 3 horas por día (acumulando un total de 18 sesiones y entre 36 y 54 horas efectivas de ingeniería, análisis y pruebas).
+
+\begin{table}[htbp]
+\centering
+\small
+\begin{tabularx}{\textwidth}{p{2cm} p{3.2cm} X}
+\toprule
+\textbf{Periodo} & \textbf{Dedicación} & \textbf{Actividades y módulos trabajados} \\
+\midrule
+Semana 1 & 3 sesiones (2--3 h/día; $\sim$7.5 h) & \textbf{Definición del problema y curaduría de datos:} Planteamiento formal del modelo lógico-matemático, búsqueda de datasets abiertos (\texttt{RecetasDeLaAbuela} y \texttt{FoodKeeper} USDA), análisis exploratorio inicial y perfilado de variables. \\
+Semana 2 & 3 sesiones (2--3 h/día; $\sim$8 h) & \textbf{Limpieza de datos y extracción léxica (NLP):} Funciones de normalización NFKD, construcción del diccionario de 120 expresiones regulares (\texttt{PATRONES}), resolución de disyunciones lógicas (\texttt{o}) y tabla puente español--inglés. \\
+Semana 3 & 3 sesiones (2--3 h/día; $\sim$8.5 h) & \textbf{Modelado en grafo bipartito y motor de caducidad:} Construcción de $G=(I \cup R, E)$ en NetworkX, matriz de incidencia $B$, función de urgencia $w(u)=\frac{1}{1+d(u)}$, calibración de pesos ($\alpha, \beta$) y simulación del paso de días. \\
+Semana 4 & 3 sesiones (2--3 h/día; $\sim$8.5 h) & \textbf{Similitud de Jaccard, Kruskal y Dijkstra:} Cálculo matricial de distancias $\Delta$, verificación de desigualdad triangular, implementación propia de Kruskal (Union-Find) para clustering e implementación de Dijkstra para menús. \\
+Semana 5 & 3 sesiones (2--3 h/día; $\sim$8 h) & \textbf{Aprendizaje Automático y exportación a JSON:} Ingeniería de 67 variables, mapeo de clases gastronómicas, búsqueda en malla con validación cruzada (\texttt{GridSearchCV}), extracción de reglas y exportación a JSON. \\
+Semana 6 & 3 sesiones (2--3 h/día; $\sim$8 h) & \textbf{Desarrollo web, pruebas end-to-end y documentación:} Implementación del frontend estático (\texttt{index.html} y módulos JS), garantía de paridad numérica (\texttt{float32} y redondeo Python), despliegue en Netlify y guías técnicas. \\
+\bottomrule
+\end{tabularx}
+\caption{Bitácora semanal de desarrollo del proyecto.}
+\end{table}
+
+\section{Conclusiones}
+
+La integración de teoría de grafos bipartitos, lógica proposicional, algoritmos clásicos de optimización (Kruskal y Dijkstra) y aprendizaje automático interpretable (\texttt{DecisionTreeClassifier}) permitió construir un sistema robusto que transforma datos culinarios no estructurados en una herramienta práctica para reducir el desperdicio de alimentos en el hogar. El modelado formal mediante el catálogo acotado $|I| = 51$ y la exclusión lógica de la despensa básica $D$ evitaron sesgos de conectividad y garantizaron recomendaciones 100\% factibles, culminando en una aplicación web estática de alta velocidad desplegada en \url{https://recetario-ibero.netlify.app/} con paridad matemática comprobada frente al núcleo analítico en Python.
+
+\end{document}
