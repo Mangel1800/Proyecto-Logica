@@ -1,0 +1,96 @@
+{
+  "inventario": [
+    {
+      "ingrediente": "leche",
+      "cantidad": 1,
+      "unidad": "l",
+      "fecha_compra": "2026-11-14"
+    },
+    {
+      "ingrediente": "crema",
+      "cantidad": 200,
+      "unidad": "ml",
+      "fecha_compra": "2026-11-14"
+    },
+    {
+      "ingrediente": "jitomate",
+      "cantidad": 4,
+      "unidad": "piezas",
+      "fecha_compra": "2026-11-16"
+    },
+    {
+      "ingrediente": "aguacate",
+      "cantidad": 2,
+      "unidad": "piezas",
+      "fecha_compra": "2026-11-17"
+    },
+    {
+      "ingrediente": "pollo",
+      "cantidad": 500,
+      "unidad": "g",
+      "fecha_compra": "2026-11-19"
+    },
+    {
+      "ingrediente": "cilantro",
+      "cantidad": 1,
+      "unidad": "manojo",
+      "fecha_compra": "2026-11-12"
+    },
+    {
+      "ingrediente": "queso",
+      "cantidad": 250,
+      "unidad": "g",
+      "fecha_compra": "2026-11-15"
+    },
+    {
+      "ingrediente": "huevo",
+      "cantidad": 12,
+      "unidad": "piezas",
+      "fecha_compra": "2026-11-10"
+    },
+    {
+      "ingrediente": "cebolla",
+      "cantidad": 3,
+      "unidad": "piezas",
+      "fecha_compra": "2026-11-10"
+    },
+    {
+      "ingrediente": "ajo",
+      "cantidad": 1,
+      "unidad": "cabeza",
+      "fecha_compra": "2026-11-10",
+      "ajuste_dias": 27
+    },
+    {
+      "ingrediente": "tortilla de maíz",
+      "cantidad": 1,
+      "unidad": "kg",
+      "fecha_compra": "2026-11-18",
+      "ajuste_dias": -83
+    },
+    {
+      "ingrediente": "chile serrano",
+      "cantidad": 6,
+      "unidad": "piezas",
+      "fecha_compra": "2026-11-18"
+    },
+    {
+      "ingrediente": "limón",
+      "cantidad": 5,
+      "unidad": "piezas",
+      "fecha_compra": "2026-11-15"
+    },
+    {
+      "ingrediente": "frijol",
+      "cantidad": 1,
+      "unidad": "kg",
+      "fecha_compra": "2026-11-01"
+    },
+    {
+      "ingrediente": "arroz",
+      "cantidad": 1,
+      "unidad": "kg",
+      "fecha_compra": "2026-11-01"
+    }
+  ]
+}

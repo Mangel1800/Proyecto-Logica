@@ -1,0 +1,72 @@
+:root{--line:#e5e7eb;--muted:#6b7280;--brand:#007c5f;--brand-oscuro:#00664e}
+body{background:#f6f8f7;color:#111827}
+
+/* barra de navegacion */
+.bg-body-tertiary{background-color:#007c5f !important;}
+.fecha-hoy{width:auto}
+
+/* cinta resumen */
+.ribbon{display:flex;flex-wrap:wrap;gap:28px;align-items:stretch;background:var(--brand);color:#fff;padding:16px 20px;border-radius:10px;margin:12px 0}
+.ribbon .pill{display:flex;flex-direction:column;justify-content:center;min-width:120px}
+.ribbon .pill .num{font-size:28px;font-weight:800;line-height:1.1}
+.ribbon .pill .label{opacity:.95;font-size:14px}
+
+/* tabs */
+.tabs{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tab{background:#eef1f0;border:1px solid var(--line);border-bottom:none;padding:8px 14px;border-radius:10px 10px 0 0;cursor:pointer;font-weight:600;color:#374151}
+.tab.active{background:#fff;color:var(--brand)}
+.tabcontent{display:none;background:#fff;border:1px solid var(--line);border-radius:0 10px 10px 10px;padding:16px}
+.tabcontent.active{display:block}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:12px}
+
+/* botones */
+.btn-type1{background:var(--brand);color:#fff;border:0}
+.btn-type1:hover,.btn-type1:focus{background:var(--brand-oscuro);color:#fff}
+
+/* filtros */
+#filtros .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:12px}
+#filtros .field label{display:block;margin-bottom:6px;color:var(--muted);font-size:14px}
+#filtros select,#filtros input[type=search]{width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#fff}
+#listadoFiltros{background:#f9fafb;border:1px solid var(--line);border-radius:10px}
+.chip-inline{display:inline-flex;align-items:center;background:#e5e7eb;border-radius:20px;padding:4px 8px;margin:2px 0 2px 6px;font-size:13px}
+.chip-inline .x{margin-left:8px;cursor:pointer;color:#ef4444;font-weight:bold}
+
+/* estados de caducidad */
+.estado-caducado{background:#6b7280 !important;color:#fff !important}
+.estado-urgente{background:#ff6347 !important;color:#fff !important}
+.estado-pronto{background:#ffa500 !important;color:#1f2937 !important}
+.estado-bien{background:#90ee90 !important;color:#1f2937 !important}
+
+/* mi refri y catalogo */
+.ajuste-valor{display:inline-block;min-width:2.2em;text-align:center;font-variant-numeric:tabular-nums}
+.producto .card-img-top{aspect-ratio:4/3;object-fit:cover;background:#eef1f0}
+.miniatura{width:44px;height:33px;object-fit:cover;border-radius:6px;background:#eef1f0;flex-shrink:0}
+.foto-producto{width:120px;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#eef1f0;flex-shrink:0}
+.producto .nombre-producto::first-letter{text-transform:uppercase}
+.aprox{text-decoration:underline dotted;cursor:help}
+.vista-previa{background:#f6f8f7;border:1px solid var(--line);border-radius:8px;padding:10px;font-size:14px}
+
+/* recetas */
+.receta-card .card-title{font-size:1.05rem;font-weight:700}
+.receta-card .card-title::first-letter{text-transform:uppercase}
+.receta-card .progress{height:6px}
+.rescata{color:#c2410c}
+.falta-uno{color:#92400e}
+.clase-desayuno{background:#fde68a;color:#78350f}
+.clase-plato-fuerte{background:#fecaca;color:#7f1d1d}
+.clase-postre{background:#fbcfe8;color:#831843}
+.clase-acompanamiento{background:#bfdbfe;color:#1e3a8a}
+
+/* detalle de la receta */
+#modalRecetaTitulo::first-letter{text-transform:uppercase}
+.chip-ing{display:inline-block;border-radius:20px;padding:3px 10px;margin:2px 0;font-size:13px}
+.chip-ing.falta{background:#fff;border:1px dashed #9ca3af;color:#374151}
+.chip-ing.tachado{text-decoration:line-through}
+
+@media (max-width:900px){
+  #filtros .grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:576px){
+  #filtros .grid{grid-template-columns:1fr}
+  .ribbon{gap:16px}
+}
