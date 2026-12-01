@@ -1,0 +1,52 @@
+ingrediente_es,nombre_receta,nombre_foodkeeper,id_foodkeeper,vida_util_dias,lugar,aproximacion,nota
+aguacate,"aguacate, aguacates, palta",Avocados,250,3.0,refri,False,Ya maduro.
+ajo,"ajo, ajos",Garlic,285,3.0,refri_desde_compra,False,"La regla ""refri primero"" da 3 días; en alacena FoodKeeper indica 30."
+arroz,arroz,Rice (white or wild),338,730.0,alacena_desde_compra,False,Arroz blanco seco.
+calabacita,"calabaza, calabacita, calabacitas",Squash (summer and zucchini),302,4.0,refri_desde_compra,False,
+camarón,"camarones, camaron","Shrimp, crayfish",151,1.0,refri_desde_compra,False,
+carne de cerdo,"cerdo, carne de cerdo, pierna de cerdo","Pork (loin chops, boneless)",64,3.0,refri_desde_compra,False,Chuleta. La carne molida (id 73) dura 1 día.
+carne de res,"res, carne de res, carne molida",Beef (steaks),40,3.0,refri_desde_compra,False,Bistec. La carne molida (id 43) dura 1 día.
+cebolla,"cebolla, cebolla blanca, cebolla morada","Onions (yellow, white, red, etc.)",294,60.0,refri_desde_compra,False,
+chile ancho,"chile ancho, chiles anchos",Herbs (dried),236,365.0,alacena_desde_compra,True,"Chile seco: se usa ""Herbs, dried""."
+chile chipotle,"chile chipotle, chiles chipotles, chiles chipotle","Canned goods (high acid (such as juices, fruit, pickles, sauerkraut, tomato soup, and foods in vinegar-based sauce))",373,360.0,alacena_desde_compra,True,Chipotle en lata: enlatado ácido sin abrir.
+chile guajillo,"chile guajillo, chiles guajillos, chiles guajillo",Herbs (dried),236,365.0,alacena_desde_compra,True,"Chile seco: se usa ""Herbs, dried""."
+chile jalapeño,"chile jalapeno, chiles jalapenos, jalapenos",Hot peppers,548,7.0,refri_desde_compra,False,Hot peppers.
+chile poblano,"chile poblano, chiles poblanos",Hot peppers,548,7.0,refri_desde_compra,False,Hot peppers.
+chile serrano,"chile serrano, chiles serranos, chile verde serrano",Hot peppers,548,7.0,refri_desde_compra,False,Hot peppers.
+chocolate,"chocolate, cacao, cocoa","Chocolate (unsweetened and semi-sweet, solid)",216,365.0,alacena_desde_compra,False,
+chorizo,"chorizo, longaniza",Sausage (raw bulk type or patties),102,1.0,refri_desde_compra,False,Embutido crudo.
+cilantro,"cilantro, cilandro",Herbs,288,7.0,refri_desde_compra,False,Hierbas frescas.
+crema,"crema de leche, crema acida, nata",Cream (light),15,7.0,refri_desde_compra,True,"Sour cream no trae número; se usa Cream, light."
+elote,"elote, elotes, maiz dulce",Corn on the cob,282,1.0,refri_desde_compra,False,
+epazote,epazote,Herbs,288,7.0,refri_desde_compra,False,Hierbas frescas.
+fresa,"fresas, fresa",Strawberries,481,2.0,refri_desde_compra,False,
+frijol,"frijoles, frijol",Beans (dried),333,365.0,alacena_desde_compra,False,Frijol seco.
+fécula de maíz,"maicena, fecula de maiz",Cornstarch,220,540.0,alacena_desde_compra,False,
+galletas,"galletas, galleta",Cookies (crispy),200,120.0,alacena_desde_compra,False,Galletas secas tipo María.
+grenetina,"gelatina, gelatina sin sabor, grenetina",Gelatin (unflavored),226,1095.0,alacena_desde_compra,False,
+harina de trigo,"harina, harina de trigo",Flour (white),222,180.0,alacena_desde_compra,False,
+huevo,"huevos, huevo, yemas",Eggs (in shell),21,21.0,refri_desde_compra,False,
+jitomate,"tomate rojo, jitomates, tomate",Cherry tomatoes,600,5.0,refri,True,"""Tomatoes"" no trae número; se usa Cherry tomatoes."
+leche,leche,Kefir (fermented milk),25,7.0,refri_desde_compra,True,"FoodKeeper dice usar la fecha del empaque; se usan 7 días, como el Kefir de FoodKeeper."
+leche condensada,"leche condensada, lechera",Milk (canned evaporated or condensed),383,360.0,alacena_desde_compra,False,Lata cerrada.
+leche evaporada,leche evaporada,Milk (canned evaporated or condensed),383,360.0,alacena_desde_compra,False,Lata cerrada.
+lechuga,lechuga,"Lettuce (iceberg, romaine)",290,7.0,refri_desde_compra,False,
+limón,"limon, limones","Citrus fruit (lemon, lime, orange, grapefruit, tangerines, clementines)",256,10.0,refri_desde_compra,False,Cítricos.
+mantequilla,mantequilla,Butter,1,30.0,refri_desde_compra,False,
+masa de maíz,"harina de maiz, masa de maiz, masa","Cornmeal (regular, degerminated)",218,180.0,alacena_desde_compra,True,Se usa Cornmeal (harina de maíz); la masa fresca dura mucho menos.
+naranja,"naranja, naranjas","Citrus fruit (lemon, lime, orange, grapefruit, tangerines, clementines)",256,10.0,refri_desde_compra,False,Cítricos.
+nopal,"nopales, nopal",Squash (summer and zucchini),302,4.0,refri_desde_compra,True,No viene en FoodKeeper; se usa calabacita (verdura fresca).
+pan,"pan, pan de molde, bolillo","Commercial bread products (including pan breads, flat breads, rolls, and buns)",195,14.0,alacena_desde_compra,False,Pan comercial.
+papa,"papas, papa, patatas",Potatoes,297,7.0,refri_desde_compra,False,"La regla ""refri primero"" da 7 días; en alacena FoodKeeper indica 30."
+pasta,"pasta, espagueti, fideos","Pasta (dry, without eggs)",335,730.0,alacena_desde_compra,False,Pasta seca.
+perejil,perejil,Herbs,288,7.0,refri_desde_compra,False,Hierbas frescas.
+pimiento morrón,"pimiento rojo, pimiento verde, pimiento morron",Peppers,296,4.0,refri_desde_compra,False,
+piña,"pina, pinas",Pineapple,267,5.0,refri,False,Ya madura.
+pollo,"pollo, pechuga de pollo, pechugas de pollo","Chicken parts (breast halves, boneless)",117,1.0,refri_desde_compra,False,Pechuga.
+puré de tomate,"pure de tomate, salsa de tomate, salsa de jitomate","Canned goods (high acid (such as juices, fruit, pickles, sauerkraut, tomato soup, and foods in vinegar-based sauce))",373,360.0,alacena_desde_compra,True,Enlatado ácido sin abrir.
+queso,queso,"Cheese (soft such as brie, bel paese, goat)",7,7.0,refri_desde_compra,True,"Se agrupan todos los quesos; se usa queso suave (el más perecedero), como el fresco."
+queso crema,"queso crema, queso philadelphia",Cream cheese,10,14.0,refri_desde_compra,False,
+tocino,"tocino, bacon, tocineta",Bacon,79,7.0,refri_desde_compra,False,
+tomate verde,"tomate verde, tomates verdes, tomatillos",Cherry tomatoes,600,5.0,refri,True,No viene en FoodKeeper; se usa Cherry tomatoes.
+tortilla de maíz,"tortillas de maiz, tortilla de maiz, tortillas",Tortillas (flour),196,90.0,alacena_desde_compra,True,FoodKeeper solo trae tortillas de harina empacadas; las de tortillería duran menos.
+zanahoria,"zanahoria, zanahorias","Carrots, parsnips",279,14.0,refri_desde_compra,False,
